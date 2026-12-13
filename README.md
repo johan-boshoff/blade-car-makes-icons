@@ -10,11 +10,11 @@
     <img src="https://img.shields.io/packagist/dt/johan-boshoff/blade-car-makes-icons" alt="Total Downloads">
 </a>
 
-A package to easily make use of [car-makes-icons](https://github.com/dangnelson/car-makes-icons) SVG icons in your Laravel Blade views.
+A package to easily make use of car-makes-icons SVG icons in your Laravel Blade views.
 
-The original [car-makes-icons](https://github.com/dangnelson/car-makes-icons) is a set of icons consisting logos of car makes to match the Edmunds API. The icons are designed and maintained by [Dan G Nelson](https://github.com/dangnelson).
+The original car-makes-icons is a set of icons consisting logos of car makes to match the Edmunds API. The icons were designed by [Dan G Nelson](https://github.com/dangnelson). The original car-makes-icons repository is no longer available.
 
-For a full list of available icons see [the SVG directory](resources/svg) or preview them on the [car-makes-icons README](https://github.com/dangnelson/car-makes-icons/blob/master/README.md) or on [Iconduck](https://iconduck.com/sets/car-company-logos).
+For a full list of available icons see [the SVG directory](resources/svg).
 
 ## Moving off this package
 
@@ -57,7 +57,7 @@ The icons are plain SVG files, and [Blade Icons](https://github.com/blade-ui-kit
 
 Raw SVGs you published to `public/vendor/blade-car-makes-icons` are files in your app, so they keep working after the package is removed.
 
-The original SVGs are also available from Dan G Nelson's [car-makes-icons](https://github.com/dangnelson/car-makes-icons) repository. The copies in this package were adjusted to remove embedded `<style>` elements, so they pick up classes you apply.
+The original car-makes-icons repository is no longer available, so copy the SVGs from this package (or from [the SVG directory](resources/svg) in this repository) rather than looking for the originals. The copies in this package were adjusted to remove embedded `<style>` elements, so they pick up classes you apply.
 
 ## Requirements
 
