@@ -1,8 +1,8 @@
 # Blade Car Makes Icons
 
-<a href="https://github.com/johan-boshoff/blade-car-makes-icons/actions?query=workflow%3ATests">
-    <img src="https://github.com/johan-boshoff/blade-car-makes-icons/workflows/Tests/badge.svg" alt="Tests">
-</a>
+> [!WARNING]
+> **This package is abandoned and no longer maintained.** Version 1.0.9 is the final release. It supports Laravel 9 to 12 and will not receive Laravel 13 support, bug fixes or security updates. Existing installs keep working, but please don't use it in new projects. See [Moving off this package](#moving-off-this-package) to keep using the icons without it.
+
 <a href="https://packagist.org/packages/johan-boshoff/blade-car-makes-icons">
     <img src="https://img.shields.io/packagist/v/johan-boshoff/blade-car-makes-icons" alt="Latest Stable Version">
 </a>
@@ -16,12 +16,57 @@ The original [car-makes-icons](https://github.com/dangnelson/car-makes-icons) is
 
 For a full list of available icons see [the SVG directory](resources/svg) or preview them on the [car-makes-icons README](https://github.com/dangnelson/car-makes-icons/blob/master/README.md) or on [Iconduck](https://iconduck.com/sets/car-company-logos).
 
+## Moving off this package
+
+The icons are plain SVG files, and [Blade Icons](https://github.com/blade-ui-kit/blade-icons) can load a directory of SVGs as an icon set without a dedicated package. Registering them under the same `carmakes` prefix keeps your existing components, such as `<x-carmakes-acura/>`, working unchanged.
+
+1. Copy the SVG files from this package into your app:
+
+    ```bash
+    mkdir -p resources/svg/carmakes
+    cp vendor/johan-boshoff/blade-car-makes-icons/resources/svg/*.svg resources/svg/carmakes/
+    ```
+
+2. Publish the Blade Icons config file, if you haven't already:
+
+    ```bash
+    php artisan vendor:publish --tag=blade-icons
+    ```
+
+3. Register the icons as a set in `config/blade-icons.php`:
+
+    ```php
+    'sets' => [
+        'carmakes' => [
+            'path' => 'resources/svg/carmakes',
+            'prefix' => 'carmakes',
+        ],
+    ],
+    ```
+
+    If you published `config/blade-car-makes-icons.php` to set a default `class` or `attributes`, move those options into this set and delete that file.
+
+4. Remove the package and clear the view cache:
+
+    ```bash
+    composer remove johan-boshoff/blade-car-makes-icons
+    php artisan view:clear
+    ```
+
+    If you use [icon caching](https://github.com/blade-ui-kit/blade-icons#caching), also run `php artisan icons:clear` followed by `php artisan icons:cache`.
+
+Raw SVGs you published to `public/vendor/blade-car-makes-icons` are files in your app, so they keep working after the package is removed.
+
+The original SVGs are also available from Dan G Nelson's [car-makes-icons](https://github.com/dangnelson/car-makes-icons) repository. The copies in this package were adjusted to remove embedded `<style>` elements, so they pick up classes you apply.
+
 ## Requirements
 
 - PHP 8.0 or higher
-- Laravel 9.0 or higher
+- Laravel 9.0 to 12.x
 
 ## Installation
+
+This package is abandoned. Existing projects can keep installing it, but Composer will show an abandonment warning.
 
 ```bash
 composer require johan-boshoff/blade-car-makes-icons
@@ -83,7 +128,7 @@ Check out the [CHANGELOG](CHANGELOG.md) in this repository for all the recent ch
 
 ## Maintainers
 
-Blade Car Makes Icons is developed and maintained by Johan Boshoff.
+Blade Car Makes Icons was developed and maintained by Johan Boshoff. It is no longer maintained.
 
 ## License
 

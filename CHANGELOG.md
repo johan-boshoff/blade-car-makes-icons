@@ -3,7 +3,15 @@
 This changelog follows [the Keep a Changelog standard](https://keepachangelog.com).
 
 
-## [Unreleased](https://github.com/johan-boshoff/blade-car-makes-icons/compare/v1.0.2...main)
+## [1.0.9 (2026-12-12)](https://github.com/johan-boshoff/blade-car-makes-icons/compare/v1.0.8...v1.0.9)
+
+Final release. This package is abandoned and no longer maintained.
+
+### Changed
+
+- Mark the package as abandoned in `composer.json`.
+- Add a deprecation notice and migration steps to the README for moving the icons into an app-managed Blade Icons set.
+- Remove the Tests and Coding Standards workflows.
 
 
 ## [1.0.2 (2026-07-01)](https://github.com/johan-boshoff/blade-car-makes-icons/compare/v1.0.1...v1.0.2)

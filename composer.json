@@ -4,6 +4,7 @@
     "keywords": ["Blade", "Icons", "Laravel", "Car", "Vehicle", "Makes", "Manufacturers", "Logos", "Laravel"],
     "homepage": "https://github.com/johan-boshoff/blade-car-makes-icons",
     "license": "MIT",
+    "abandoned": true,
     "authors": [
         {
             "name": "Johan Boshoff"
